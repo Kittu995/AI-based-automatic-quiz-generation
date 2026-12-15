@@ -98,11 +98,14 @@ python sample_data/generate_sample_pdf.py
 ```powershell
 python app.py
 ```
-Gradio will launch at `http://127.0.0.1:7860` and automatically open in your browser.
+Gradio listens on port `7860` by default. Open `http://127.0.0.1:7860` in your browser.
 
 ### Option B: VS Code (`F5`)
 1. Select the `.venv` Python interpreter (`Ctrl + Shift + P` → **Python: Select Interpreter**).
 2. Press **F5** (uses `.vscode/launch.json` → `Run Gradio Quiz App`).
+
+### Railway
+Use `python app.py` as the service start command. The app binds to `0.0.0.0` and uses Railway's `PORT` variable. Set `GEMINI_API_KEY` in the Railway service variables; this Gradio app does not require MySQL or a database initialization command.
 
 ---
 

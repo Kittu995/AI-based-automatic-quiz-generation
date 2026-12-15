@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+import os
 from pathlib import Path
 
 import gradio as gr
@@ -1357,8 +1358,9 @@ def main() -> None:
     """Launch the Gradio web application."""
     demo, theme = build_demo()
     launch_kwargs: dict[str, object] = {
-        "server_name": "127.0.0.1",
-        "inbrowser": True,
+        "server_name": "0.0.0.0",
+        "server_port": int(os.environ.get("PORT", "7860")),
+        "inbrowser": False,
     }
     launch_params = inspect.signature(demo.launch).parameters
     if "max_file_size" in launch_params:
