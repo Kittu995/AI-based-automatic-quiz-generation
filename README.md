@@ -128,6 +128,12 @@ Tests validate PyMuPDF extraction, text preprocessing, all 4 quiz modes, Mixed M
 ## Further Documentation
 See [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) for the complete architecture, prompt engineering, hybrid grading design, and 4-member B.Tech team division.
 
+## Vercel Deployment
+
+The interactive Gradio app can be deployed on Vercel using the Python ASGI entrypoint in `vercel_app.py`. Set the Vercel project root directory to `./` and the framework preset to **Python**. The project uses `pyproject.toml` to select the ASGI entrypoint.
+
+The app's **API Key & Model Settings** panel accepts a Gemini API key for the current session. Alternatively, configure `GEMINI_API_KEY` in Vercel's project environment variables; never commit a real key. Vercel runs Python apps as serverless functions, so validate uploads and quiz generation on the deployed app before relying on it.
+
 ## GitHub Pages
 
 The GitHub Pages site is a static project overview; it does not run the Python/Gradio quiz app. The app requires a Python host and a Gemini API key. To run it locally, follow the setup instructions above.
